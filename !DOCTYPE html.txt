@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Chatbot Presentation</title>
+    <style>
+        body { margin: 0; overflow: hidden; background: #000; color: white; font-family: Arial; }
+        #info { position: absolute; top: 10px; left: 10px; width: 40%; }
+        #slide-content img { width: 250px; margin-top: 10px; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <div id="info">
+        <h1>AI-Powered Chatbot for Customer Support</h1>
+        <p>Use mouse to rotate. Click to advance slides.</p>
+        <div id="slide-content"></div>
+    </div>
+    https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js</script>
+    <script>
+        // Scene setup
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
+
+        // 3D Cube
+        const geometry = new THREE.BoxGeometry(1, 1, 1);
+        const material = new THREE.MeshBasicMaterial({ color: 0x00ff00 });
+        const cube = new THREE.Mesh(geometry, material);
+        scene.add(cube);
+        camera.position.z = 5;
+
+        // Slides with images and text
+        const slides = [
+            `<h2>Slide 1: Introduction</h2>
+             <p>AI chatbots revolutionize customer support with 24/7 availability.</p>
+             https://cdn-icons-png.flaticon.com/512/4712/4712103.png`,
+
+            `<h2>Slide 2: How They Work</h2>
+             <p>Chatbots use NLP and Machine Learning to understand and respond to queries.</p>
+             https://cdn-icons-png.flaticon.com/512/4712/4712108.png`,
+
+            `<h2>Slide 3: Benefits</h2>
+             <p>24/7 support, scalability, and personalized responses reduce costs.</p>
+             https://cdn-icons-png.flaticon.com/512/4712/4712110.png`,
+
+            `<h2>Slide 4: Examples</h2>
+             <p>Used by Amazon, Banking, and Telecom industries worldwide.</p>
+             https://cdn-icons-png.flaticon.com/512/4712/4712115.png`,
+
+            `<h2>Slide 5: Implementation</h2>
+             <p>Steps: Assess needs, choose platform, train model, deploy.</p>
+             https://cdn-icons-png.flaticon.com/512/4712/4712120.png`
+        ];
+
+        let currentSlide = 0;
+        document.getElementById('slide-content').innerHTML = slides[currentSlide];
+
+        // Animation loop
+        function animate() {
+            requestAnimationFrame(animate);
+            cube.rotation.x += 0.01;
+            cube.rotation.y += 0.01;
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // Click to advance slides
+        document.addEventListener('click', () => {
+            currentSlide = (currentSlide + 1) % slides.length;
+            document.getElementById('slide-content').innerHTML = slides[currentSlide];
+        });
+
+        // Resize handler
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>
